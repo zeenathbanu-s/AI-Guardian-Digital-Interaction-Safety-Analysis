@@ -108,7 +108,8 @@ def get_analytics(request):
         ).values_list('text', flat=True)
         
         word_freq = {}
-        toxic_keywords = ['stupid', 'idiot', 'hate', 'terrible', 'awful', 'horrible', 'disgusting']
+        toxic_keywords = ['stupid', 'idiot', 'hate', 'terrible', 'awful', 'horrible', 'disgusting',
+                          'worthless', 'moron', 'garbage', 'trash', 'pathetic', 'useless', 'loser']
         
         for comment in toxic_comments:
             for keyword in toxic_keywords:
@@ -119,6 +120,14 @@ def get_analytics(request):
             {'word': word, 'count': count} 
             for word, count in sorted(word_freq.items(), key=lambda x: x[1], reverse=True)[:10]
         ]
+        
+        # Language distribution from CommentAnalysis
+        language_stats = {}
+        all_analyses = CommentAnalysis.objects.exclude(detected_languages=[]).values_list('detected_languages', flat=True)
+        for langs in all_analyses:
+            if isinstance(langs, list):
+                for lang in langs:
+                    language_stats[lang] = language_stats.get(lang, 0) + 1
         
         # Calculate averages
         avg_risk_score = CommentAnalysis.objects.aggregate(
@@ -135,6 +144,7 @@ def get_analytics(request):
             'category_stats': category_dict,
             'trend_data': list(reversed(trend_data)),
             'keyword_analysis': keyword_analysis,
+            'language_stats': language_stats,
             'avg_risk_score': round(avg_risk_score, 1),
             'safety_percentage': safety_percentage
         })
@@ -192,6 +202,9 @@ def bulk_analyze(request):
         for row_num, row in enumerate(csv_data, 1):
             if row and len(row) > 0:
                 text = row[0].strip()
+                # Skip header row
+                if row_num == 1 and text.lower() in ('text', 'comment', 'comments', 'content', 'message'):
+                    continue
                 if text:
                     analysis_result = analyzer.analyze_comment(text)
                     

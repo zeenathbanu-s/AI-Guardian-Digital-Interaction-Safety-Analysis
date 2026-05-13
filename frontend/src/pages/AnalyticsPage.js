@@ -470,6 +470,56 @@ const AnalyticsPage = () => {
       {/* Keyword Analysis Section */}
       <WordCloudCard keywords={analytics.keyword_analysis || []} />
 
+      {/* Language Distribution Chart */}
+      {analytics.language_stats && Object.keys(analytics.language_stats).length > 0 && (
+        <div className="glass-card p-6 rounded-xl">
+          <h3 className="text-xl font-semibold text-white mb-6 flex items-center">
+            <span className="text-2xl mr-2">🌍</span>
+            Language Distribution
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div className="h-72">
+              <Doughnut
+                data={{
+                  labels: Object.keys(analytics.language_stats).map(l => l.charAt(0).toUpperCase() + l.slice(1)),
+                  datasets: [{
+                    data: Object.values(analytics.language_stats),
+                    backgroundColor: [
+                      'rgba(79,140,255,0.8)', 'rgba(139,92,246,0.8)', 'rgba(34,197,94,0.8)',
+                      'rgba(249,115,22,0.8)', 'rgba(236,72,153,0.8)', 'rgba(20,184,166,0.8)',
+                      'rgba(234,179,8,0.8)',  'rgba(239,68,68,0.8)',  'rgba(99,102,241,0.8)',
+                      'rgba(16,185,129,0.8)',
+                    ],
+                    borderWidth: 2,
+                  }],
+                }}
+                options={doughnutOptions}
+              />
+            </div>
+            <div className="space-y-3">
+              {Object.entries(analytics.language_stats)
+                .sort((a, b) => b[1] - a[1])
+                .map(([lang, count], i) => {
+                  const total = Object.values(analytics.language_stats).reduce((s, v) => s + v, 0);
+                  const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                  const flags = { english:'🇺🇸', hindi:'🇮🇳', kannada:'🇮🇳', tamil:'🇮🇳', telugu:'🇮🇳', bengali:'🇧🇩', gujarati:'🇮🇳', marathi:'🇮🇳', punjabi:'🇮🇳', malayalam:'🇮🇳' };
+                  const colors = ['bg-blue-500','bg-purple-500','bg-green-500','bg-orange-500','bg-pink-500','bg-teal-500','bg-yellow-500','bg-red-500','bg-indigo-500','bg-emerald-500'];
+                  return (
+                    <div key={lang} className="flex items-center space-x-3">
+                      <span className="text-lg w-6">{flags[lang] || '🌐'}</span>
+                      <span className="text-slate-300 text-sm w-20 capitalize">{lang}</span>
+                      <div className="flex-1 bg-slate-700/50 rounded-full h-2">
+                        <div className={`${colors[i % colors.length]} h-2 rounded-full transition-all`} style={{ width: `${pct}%` }}></div>
+                      </div>
+                      <span className="text-slate-400 text-sm w-12 text-right">{count} ({pct}%)</span>
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Performance Summary */}
       <div className="glass-card p-6 rounded-xl">
         <h3 className="text-xl font-semibold text-white mb-6 flex items-center">

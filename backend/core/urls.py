@@ -26,9 +26,11 @@ def api_root(request):
 urlpatterns = [
     path('', api_root, name='api_root'),
     path('admin/', admin.site.urls),
+    # Authentication
+    path('api/auth/', include('accounts.urls')),
     # Original analysis API
     path('api/', include('analysis.urls')),
-    # New social media APIs
+    # Social media APIs
     path('api/posts/', include('posts.urls')),
     path('api/comments/', include('comments.urls')),
     path('api/feed/', include('feed.urls')),

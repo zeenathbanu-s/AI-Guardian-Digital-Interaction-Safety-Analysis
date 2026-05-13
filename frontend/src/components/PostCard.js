@@ -284,7 +284,17 @@ const PostCard = ({ post, onCommentClick, onPostDeleted, currentUser }) => {
               <span className="text-green-400 text-sm font-medium">📋 AI Analysis Summary:</span>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed">
-              {aiAnalysis.explanation || 'AI has analyzed this content for safety, sentiment, and appropriateness across detected languages.'}
+              {(() => {
+                // Build a clean summary from actual data instead of using stored explanation
+                const langs = aiAnalysis.detected_languages && aiAnalysis.detected_languages.length > 0
+                  ? aiAnalysis.detected_languages.map(l => l.charAt(0).toUpperCase() + l.slice(1)).join(', ')
+                  : 'English';
+                const sentiment = aiAnalysis.text_sentiment || 'neutral';
+                const riskScore = Math.round(100 - (aiAnalysis.overall_safety_score || 95));
+                const safetyScore = Math.round(aiAnalysis.overall_safety_score || 95);
+                const riskLevel = aiAnalysis.overall_risk_level || 'safe';
+                return `Language: ${langs}. Text sentiment: ${sentiment}. Text risk score: ${riskScore}/100. Overall safety score: ${safetyScore}/100. Risk level: ${riskLevel}.`;
+              })()}
             </p>
           </div>
 

@@ -54,109 +54,112 @@ const CommentDetailScreen = ({ comment, post, onBack }) => {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 py-8 space-y-8">
+      <div className="max-w-5xl mx-auto px-6 py-6 space-y-5">
 
         {/* ── SECTION 1: The Comment ── */}
-        <div className="bg-slate-800/60 rounded-2xl border border-slate-700 p-8">
-          <div className="flex items-center space-x-3 mb-5">
-            <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+        <div className="bg-slate-800/60 rounded-xl border border-slate-700 p-5">
+          <div className="flex items-center space-x-3 mb-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-base">
               {comment.user.charAt(0).toUpperCase()}
             </div>
             <div>
-              <p className="text-white font-bold text-xl">{comment.user}</p>
-              <p className="text-slate-400 text-base">{comment.created_at}</p>
+              <p className="text-white font-bold text-base">{comment.user}</p>
+              <p className="text-slate-400 text-sm">{comment.created_at}</p>
             </div>
           </div>
 
           {comment.action === 'block' ? (
             <div className="relative">
-              <p className="blur-sm select-none text-slate-600 text-2xl leading-relaxed">{comment.text}</p>
+              <p className="blur-sm select-none text-slate-600 text-base leading-relaxed">{comment.text}</p>
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="bg-red-500/30 border-2 border-red-500 rounded-xl px-8 py-4">
-                  <p className="text-red-400 font-bold text-2xl text-center">🚫 CONTENT BLOCKED BY AI</p>
-                  <p className="text-red-300 text-base text-center mt-1">This comment violated community guidelines</p>
+                <div className="bg-red-500/30 border-2 border-red-500 rounded-xl px-6 py-3">
+                  <p className="text-red-400 font-bold text-base text-center">🚫 CONTENT BLOCKED BY AI</p>
+                  <p className="text-red-300 text-sm text-center mt-1">This comment violated community guidelines</p>
                 </div>
               </div>
             </div>
           ) : (
-            <p className={`text-2xl leading-relaxed font-medium ${comment.action === 'warn' ? 'text-yellow-100' : 'text-white'}`}>
+            <p className={`text-base leading-relaxed font-medium ${comment.action === 'warn' ? 'text-yellow-100' : 'text-white'}`}>
               "{comment.text}"
             </p>
           )}
 
           {comment.action === 'warn' && (
-            <div className="mt-4 p-4 bg-yellow-500/10 border border-yellow-500/40 rounded-xl">
-              <p className="text-yellow-400 font-semibold text-base">⚠️ This comment has been flagged for review by AI moderation.</p>
+            <div className="mt-3 p-3 bg-yellow-500/10 border border-yellow-500/40 rounded-lg">
+              <p className="text-yellow-400 font-semibold text-sm">⚠️ This comment has been flagged for review by AI moderation.</p>
             </div>
           )}
         </div>
 
         {/* ── SECTION 2: AI Decision ── */}
-        <div className={`rounded-2xl border-2 p-8 ${ac.bg} ${ac.border}`}>
-          <h2 className={`text-2xl font-bold mb-2 ${ac.text}`}>🤖 AI MODERATION DECISION</h2>
-          <p className={`text-lg font-semibold ${ac.text}`}>{ac.label}</p>
-          <p className="text-slate-300 text-base mt-2">{ac.desc}</p>
+        <div className={`rounded-xl border-2 p-4 ${ac.bg} ${ac.border}`}>
+          <div className="flex items-center space-x-3">
+            <div>
+              <h2 className={`text-base font-bold ${ac.text}`}>🤖 AI MODERATION DECISION — {ac.label}</h2>
+              <p className="text-slate-300 text-sm mt-1">{ac.desc}</p>
+            </div>
+          </div>
         </div>
 
         {/* ── SECTION 3: Score Cards ── */}
         <div>
-          <h2 className="text-white font-bold text-2xl mb-5">📊 AI ANALYSIS SCORES</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <h2 className="text-white font-bold text-base mb-3">📊 AI ANALYSIS SCORES</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
 
             {/* Sentiment */}
-            <div className={`rounded-2xl border-2 p-6 text-center ${sc.bg} ${sc.border}`}>
-              <div className="text-5xl mb-3">{sc.emoji}</div>
-              <div className={`text-3xl font-black ${sc.text} uppercase`}>{comment.sentiment}</div>
-              <div className="text-slate-300 text-base font-semibold mt-2">SENTIMENT</div>
+            <div className={`rounded-xl border-2 p-4 text-center ${sc.bg} ${sc.border}`}>
+              <div className="text-2xl mb-1">{sc.emoji}</div>
+              <div className={`text-base font-black ${sc.text} uppercase`}>{comment.sentiment}</div>
+              <div className="text-slate-400 text-xs font-semibold mt-1">SENTIMENT</div>
             </div>
 
             {/* Risk Score */}
-            <div className={`rounded-2xl border-2 p-6 text-center ${riskBg}`}>
-              <div className={`text-5xl font-black ${riskColor}`}>{comment.risk_score}</div>
-              <div className="text-slate-300 text-base font-semibold mt-2">RISK SCORE</div>
-              <div className="text-slate-400 text-sm">out of 100</div>
+            <div className={`rounded-xl border-2 p-4 text-center ${riskBg}`}>
+              <div className={`text-2xl font-black ${riskColor}`}>{comment.risk_score}</div>
+              <div className="text-slate-300 text-xs font-semibold mt-1">RISK SCORE</div>
+              <div className="text-slate-400 text-xs">out of 100</div>
             </div>
 
             {/* AI Confidence */}
-            <div className="rounded-2xl border-2 border-blue-500/40 bg-blue-500/20 p-6 text-center">
-              <div className="text-5xl font-black text-blue-400">{comment.confidence_score || 85}%</div>
-              <div className="text-slate-300 text-base font-semibold mt-2">AI CONFIDENCE</div>
-              <div className="text-slate-400 text-sm">accuracy level</div>
+            <div className="rounded-xl border-2 border-blue-500/40 bg-blue-500/20 p-4 text-center">
+              <div className="text-2xl font-black text-blue-400">{comment.confidence_score || 85}%</div>
+              <div className="text-slate-300 text-xs font-semibold mt-1">AI CONFIDENCE</div>
+              <div className="text-slate-400 text-xs">accuracy level</div>
             </div>
 
             {/* Safety */}
-            <div className={`rounded-2xl border-2 p-6 text-center ${
+            <div className={`rounded-xl border-2 p-4 text-center ${
               comment.toxicity === 'safe' ? 'bg-green-500/20 border-green-500/40' :
               comment.toxicity === 'low'  ? 'bg-yellow-500/20 border-yellow-500/40' :
                                             'bg-red-500/20 border-red-500/40'
             }`}>
-              <div className="text-5xl mb-2">
+              <div className="text-2xl mb-1">
                 {comment.toxicity === 'safe' ? '✅' : comment.toxicity === 'low' ? '⚠️' : '🚫'}
               </div>
-              <div className={`text-3xl font-black uppercase ${
+              <div className={`text-base font-black uppercase ${
                 comment.toxicity === 'safe' ? 'text-green-400' :
                 comment.toxicity === 'low'  ? 'text-yellow-400' : 'text-red-400'
               }`}>{comment.toxicity}</div>
-              <div className="text-slate-300 text-base font-semibold mt-2">SAFETY LEVEL</div>
+              <div className="text-slate-400 text-xs font-semibold mt-1">SAFETY LEVEL</div>
             </div>
           </div>
         </div>
 
         {/* ── SECTION 4: Language Detection ── */}
         {comment.multilingual_info?.detected_languages?.length > 0 && (
-          <div className="bg-slate-800/60 rounded-2xl border border-purple-500/40 p-8">
-            <h2 className="text-purple-400 font-bold text-2xl mb-5">🌍 LANGUAGE DETECTION</h2>
-            <div className="flex flex-wrap gap-4">
+          <div className="bg-slate-800/60 rounded-xl border border-purple-500/40 p-4">
+            <h2 className="text-purple-400 font-bold text-base mb-3">🌍 LANGUAGE DETECTION</h2>
+            <div className="flex flex-wrap gap-2">
               {comment.multilingual_info.detected_languages.map(lang => (
-                <div key={lang} className="flex items-center space-x-3 px-6 py-3 bg-purple-500/20 border border-purple-500/40 rounded-xl">
-                  <span className="text-3xl">{langFlags[lang] || '🌐'}</span>
-                  <span className="text-white font-bold text-xl capitalize">{lang}</span>
+                <div key={lang} className="flex items-center space-x-2 px-3 py-2 bg-purple-500/20 border border-purple-500/40 rounded-lg">
+                  <span className="text-lg">{langFlags[lang] || '🌐'}</span>
+                  <span className="text-white font-semibold text-sm capitalize">{lang}</span>
                 </div>
               ))}
               {comment.multilingual_info.is_multilingual && (
-                <div className="flex items-center space-x-3 px-6 py-3 bg-cyan-500/20 border border-cyan-500/40 rounded-xl">
-                  <span className="text-3xl">🌐</span>
-                  <span className="text-cyan-400 font-bold text-xl">MULTILINGUAL</span>
+                <div className="flex items-center space-x-2 px-3 py-2 bg-cyan-500/20 border border-cyan-500/40 rounded-lg">
+                  <span className="text-lg">🌐</span>
+                  <span className="text-cyan-400 font-semibold text-sm">MULTILINGUAL</span>
                 </div>
               )}
             </div>
@@ -164,76 +167,101 @@ const CommentDetailScreen = ({ comment, post, onBack }) => {
         )}
 
         {/* ── SECTION 5: Post vs Comment Sentiment Match ── */}
-        <div className="bg-slate-800/60 rounded-2xl border border-slate-700 p-8">
-          <h2 className="text-white font-bold text-2xl mb-6">🔗 POST vs COMMENT SENTIMENT MATCH</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-            <div className="text-center p-6 bg-slate-900/60 rounded-xl border border-slate-600">
-              <p className="text-slate-400 text-base font-semibold mb-2">POST SENTIMENT</p>
-              <p className="text-3xl font-black text-blue-400 uppercase">{postSentiment}</p>
-              <p className="text-4xl mt-2">
+        <div className="bg-slate-800/60 rounded-xl border border-slate-700 p-4">
+          <h2 className="text-white font-bold text-base mb-4">🔗 POST vs COMMENT SENTIMENT MATCH</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <div className="text-center p-4 bg-slate-900/60 rounded-xl border border-slate-600">
+              <p className="text-slate-400 text-xs font-semibold mb-1">POST SENTIMENT</p>
+              <p className="text-lg font-black text-blue-400 uppercase">{postSentiment}</p>
+              <p className="text-2xl mt-1">
                 {postSentiment === 'positive' ? '😊' : postSentiment === 'negative' ? '😞' : '😐'}
               </p>
             </div>
             <div className="text-center">
-              <div className={`inline-block px-8 py-4 rounded-2xl border-2 font-black text-xl ${
+              <div className={`inline-block px-5 py-3 rounded-xl border-2 font-black text-sm ${
                 sentimentMatch
                   ? 'bg-green-500/20 border-green-500 text-green-400'
                   : 'bg-orange-500/20 border-orange-500 text-orange-400'
               }`}>
                 {sentimentMatch ? '✅ MATCHING' : '⚠️ DIFFERENT'}
               </div>
-              <p className="text-slate-400 text-sm mt-3">
+              <p className="text-slate-400 text-xs mt-2">
                 {sentimentMatch ? 'Comment tone matches the post' : 'Comment tone differs from post'}
               </p>
             </div>
-            <div className="text-center p-6 bg-slate-900/60 rounded-xl border border-slate-600">
-              <p className="text-slate-400 text-base font-semibold mb-2">COMMENT SENTIMENT</p>
-              <p className={`text-3xl font-black uppercase ${sc.text}`}>{comment.sentiment}</p>
-              <p className="text-4xl mt-2">{sc.emoji}</p>
+            <div className="text-center p-4 bg-slate-900/60 rounded-xl border border-slate-600">
+              <p className="text-slate-400 text-xs font-semibold mb-1">COMMENT SENTIMENT</p>
+              <p className={`text-lg font-black uppercase ${sc.text}`}>{comment.sentiment}</p>
+              <p className="text-2xl mt-1">{sc.emoji}</p>
             </div>
           </div>
         </div>
 
         {/* ── SECTION 6: AI Explanation ── */}
         {comment.ai_explanation && (
-          <div className="bg-slate-800/60 rounded-2xl border border-blue-500/40 p-8">
-            <h2 className="text-blue-400 font-bold text-2xl mb-5">📋 DETAILED AI EXPLANATION</h2>
-            <p className="text-slate-100 text-xl leading-relaxed">{comment.ai_explanation}</p>
+          <div className="bg-slate-800/60 rounded-xl border border-blue-500/40 p-4">
+            <h2 className="text-blue-400 font-bold text-base mb-3">📋 DETAILED AI EXPLANATION</h2>
+            <p className="text-slate-200 text-sm leading-relaxed">{comment.ai_explanation}</p>
           </div>
         )}
 
         {/* ── SECTION 7: AI Suggested Reply ── */}
-        {comment.reply_suggestion && (
-          <div className="bg-gradient-to-r from-green-500/10 to-blue-500/10 rounded-2xl border border-green-500/40 p-8">
-            <h2 className="text-green-400 font-bold text-2xl mb-5">💬 AI SUGGESTED REPLY</h2>
-            <p className="text-green-100 text-xl leading-relaxed italic">"{comment.reply_suggestion}"</p>
-          </div>
-        )}
+        <div className="bg-gradient-to-r from-green-500/10 to-blue-500/10 rounded-xl border border-green-500/40 p-4">
+          <h2 className="text-green-400 font-bold text-base mb-2">💬 AI SUGGESTED REPLY</h2>
+          {comment.reply_suggestion ? (
+            <>
+              <p className="text-green-100 text-sm leading-relaxed italic mb-3">"{comment.reply_suggestion}"</p>
+              <div className="bg-slate-900/50 rounded-lg p-3 border border-slate-700/50">
+                <p className="text-slate-400 text-xs font-semibold mb-1">ℹ️ WHAT THIS MEANS:</p>
+                {comment.action === 'block' && (
+                  <p className="text-slate-300 text-xs leading-relaxed">
+                    This comment was <span className="text-red-400 font-bold">BLOCKED</span> because it contains high-risk content (risk score: {comment.risk_score}/100).
+                    The AI suggests this reply to inform the user about community guidelines.
+                  </p>
+                )}
+                {comment.action === 'warn' && (
+                  <p className="text-slate-300 text-xs leading-relaxed">
+                    This comment was <span className="text-yellow-400 font-bold">FLAGGED</span> because it contains potentially harmful content (risk score: {comment.risk_score}/100).
+                    The AI suggests this reply to encourage more constructive communication.
+                  </p>
+                )}
+                {comment.action === 'allow' && (
+                  <p className="text-slate-300 text-xs leading-relaxed">
+                    This comment was <span className="text-green-400 font-bold">APPROVED</span> (risk score: {comment.risk_score}/100).
+                    The AI suggests this reply to engage positively with the commenter.
+                  </p>
+                )}
+              </div>
+            </>
+          ) : (
+            <p className="text-slate-400 text-sm">No reply suggestion available for this comment.</p>
+          )}
+        </div>
 
         {/* ── SECTION 8: Relevance ── */}
-        <div className="bg-slate-800/60 rounded-2xl border border-slate-700 p-8">
-          <h2 className="text-white font-bold text-2xl mb-5">🎯 RELEVANCE TO POST</h2>
-          <div className="grid grid-cols-2 gap-6">
-            <div className="text-center p-6 bg-slate-900/60 rounded-xl">
-              <div className={`text-5xl font-black ${
+        <div className="bg-slate-800/60 rounded-xl border border-slate-700 p-4">
+          <h2 className="text-white font-bold text-base mb-3">🎯 RELEVANCE TO POST</h2>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="text-center p-4 bg-slate-900/60 rounded-xl">
+              <div className={`text-2xl font-black ${
                 (comment.relevance_score || 75) >= 70 ? 'text-green-400' :
                 (comment.relevance_score || 75) >= 40 ? 'text-yellow-400' : 'text-red-400'
               }`}>{comment.relevance_score || 75}</div>
               <div className="text-slate-300 text-base font-semibold mt-2">RELEVANCE SCORE</div>
               <div className="text-slate-400 text-sm">out of 100</div>
             </div>
-            <div className="text-center p-6 bg-slate-900/60 rounded-xl">
-              <div className="text-5xl font-black text-purple-400 capitalize">{comment.category || 'general'}</div>
-              <div className="text-slate-300 text-base font-semibold mt-2">CATEGORY</div>
+            <div className="text-center p-4 bg-slate-900/60 rounded-xl">
+              <div className="text-base font-black text-purple-400 capitalize">{comment.category || 'general'}</div>
+              <div className="text-slate-400 text-xs font-semibold mt-1">CATEGORY</div>
             </div>
           </div>
         </div>
 
         {/* Back Button Bottom */}
-        <div className="flex justify-center pb-8">
+        <div className="flex justify-center pb-6">
           <button
             onClick={onBack}
-            className="px-10 py-4 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-xl font-bold text-xl transition-all"
+            className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-xl font-bold text-sm transition-all"
           >
             ← Back to All Comments
           </button>
@@ -448,7 +476,16 @@ const CommentModal = ({ post, onClose, onCommentAdded, currentUser }) => {
                   <span className="text-blue-400 font-bold">
                     {post.ai_analysis?.detected_languages?.length > 0
                       ? post.ai_analysis.detected_languages.map(l => l.charAt(0).toUpperCase() + l.slice(1)).join(', ')
-                      : 'English'}
+                      : post.content
+                        ? (/[\u0900-\u097F]/.test(post.content) ? 'Hindi' :
+                           /[\u0C80-\u0CFF]/.test(post.content) ? 'Kannada' :
+                           /[\u0B80-\u0BFF]/.test(post.content) ? 'Tamil' :
+                           /[\u0C00-\u0C7F]/.test(post.content) ? 'Telugu' :
+                           /[\u0980-\u09FF]/.test(post.content) ? 'Bengali' :
+                           /[\u0A80-\u0AFF]/.test(post.content) ? 'Gujarati' :
+                           /[\u0A00-\u0A7F]/.test(post.content) ? 'Punjabi' :
+                           /[\u0D00-\u0D7F]/.test(post.content) ? 'Malayalam' : 'English')
+                        : 'English'}
                   </span>
                 </div>
                 <div className="flex items-center space-x-2">
@@ -593,7 +630,7 @@ const CommentModal = ({ post, onClose, onCommentAdded, currentUser }) => {
                 <div>
                   <label className="block text-slate-300 text-base font-semibold mb-2">🌍 Language</label>
                   <select
-                    value={selectedLanguage} onChange={e => setSelectedLanguage(e.target.value)}
+                    value={selectedLanguage} onChange={e => { setSelectedLanguage(e.target.value); setNewComment(''); setDetectedLanguages([]); }}
                     className="w-full px-5 py-4 bg-slate-900/60 border border-slate-600 rounded-xl text-white text-lg focus:ring-2 focus:ring-blue-500"
                     disabled={submitting}
                   >
@@ -604,24 +641,85 @@ const CommentModal = ({ post, onClose, onCommentAdded, currentUser }) => {
                 </div>
               </div>
 
+              {/* Language instruction banner — shown when non-English selected */}
+              {selectedLanguage !== 'auto' && selectedLanguage !== 'english' && (
+                <div className="flex items-center space-x-3 p-4 bg-purple-500/10 border border-purple-500/40 rounded-xl">
+                  <span className="text-2xl">{supportedLanguages.find(l => l.code === selectedLanguage)?.flag}</span>
+                  <div>
+                    <p className="text-purple-300 font-bold text-base">
+                      {supportedLanguages.find(l => l.code === selectedLanguage)?.name} selected
+                    </p>
+                    <p className="text-purple-400 text-sm">
+                      Please write your comment in <strong>{supportedLanguages.find(l => l.code === selectedLanguage)?.name.split(' ')[0]}</strong>.
+                      AI will analyze it in that language.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <div>
-                <label className="block text-slate-300 text-base font-semibold mb-2">💬 Your Comment</label>
+                <label className="block text-slate-300 text-base font-semibold mb-2">
+                  💬 Your Comment
+                  {selectedLanguage !== 'auto' && selectedLanguage !== 'english' && (
+                    <span className="ml-2 text-purple-400 text-sm font-normal">
+                      (write in {supportedLanguages.find(l => l.code === selectedLanguage)?.name.split(' ')[0]})
+                    </span>
+                  )}
+                </label>
                 <textarea
                   value={newComment} onChange={handleCommentChange}
-                  placeholder="Write your comment in any language... AI will analyze it for safety, sentiment, and relevance."
-                  className="w-full px-5 py-4 bg-slate-900/60 border border-slate-600 rounded-xl text-white text-lg placeholder-slate-500 focus:ring-2 focus:ring-blue-500 resize-none"
+                  placeholder={
+                    selectedLanguage === 'hindi'     ? 'यहाँ अपनी टिप्पणी हिंदी में लिखें...' :
+                    selectedLanguage === 'kannada'   ? 'ಇಲ್ಲಿ ನಿಮ್ಮ ಕಾಮೆಂಟ್ ಕನ್ನಡದಲ್ಲಿ ಬರೆಯಿರಿ...' :
+                    selectedLanguage === 'tamil'     ? 'இங்கே உங்கள் கருத்தை தமிழில் எழுதுங்கள்...' :
+                    selectedLanguage === 'telugu'    ? 'ఇక్కడ మీ వ్యాఖ్యను తెలుగులో రాయండి...' :
+                    selectedLanguage === 'bengali'   ? 'এখানে আপনার মন্তব্য বাংলায় লিখুন...' :
+                    selectedLanguage === 'gujarati'  ? 'અહીં તમારી ટિપ્પણી ગુજરાતીમાં લખો...' :
+                    selectedLanguage === 'marathi'   ? 'येथे आपली टिप्पणी मराठीत लिहा...' :
+                    selectedLanguage === 'punjabi'   ? 'ਇੱਥੇ ਆਪਣੀ ਟਿੱਪਣੀ ਪੰਜਾਬੀ ਵਿੱਚ ਲਿਖੋ...' :
+                    selectedLanguage === 'malayalam' ? 'ഇവിടെ നിങ്ങളുടെ അഭിപ്രായം മലയാളത്തിൽ എഴുതുക...' :
+                    'Write your comment in any language... AI will analyze it for safety, sentiment, and relevance.'
+                  }
+                  className={`w-full px-5 py-4 bg-slate-900/60 border rounded-xl text-white text-lg placeholder-slate-500 focus:ring-2 focus:ring-blue-500 resize-none ${
+                    selectedLanguage !== 'auto' && selectedLanguage !== 'english'
+                      ? 'border-purple-500/50 focus:ring-purple-500'
+                      : 'border-slate-600'
+                  }`}
                   rows="4" disabled={submitting}
+                  lang={selectedLanguage !== 'auto' ? selectedLanguage : undefined}
+                  dir="auto"
                 />
-                {detectedLanguages.length > 0 && (
-                  <div className="flex items-center space-x-3 mt-3">
-                    <span className="text-blue-400 text-base font-semibold">🌍 Detected:</span>
-                    {detectedLanguages.map(lang => (
-                      <span key={lang} className="px-3 py-1 bg-blue-500/20 border border-blue-500/30 text-blue-300 rounded-lg text-base font-semibold">
-                        {supportedLanguages.find(l => l.code === lang)?.flag} {lang}
-                      </span>
-                    ))}
-                  </div>
-                )}
+
+                {/* Language detection feedback */}
+                <div className="flex items-center justify-between mt-3">
+                  {detectedLanguages.length > 0 ? (
+                    <div className="flex items-center space-x-2">
+                      <span className="text-green-400 text-sm font-bold">✅ AI Detected:</span>
+                      {detectedLanguages.map(lang => {
+                        const langInfo = supportedLanguages.find(l => l.code === lang);
+                        const isExpected = selectedLanguage === 'auto' || selectedLanguage === lang;
+                        return (
+                          <span key={lang} className={`px-3 py-1 rounded-lg text-sm font-bold border ${
+                            isExpected
+                              ? 'bg-green-500/20 border-green-500/40 text-green-300'
+                              : 'bg-orange-500/20 border-orange-500/40 text-orange-300'
+                          }`}>
+                            {langInfo?.flag} {langInfo?.name?.split(' ')[0] || lang}
+                            {!isExpected && ' ⚠️'}
+                          </span>
+                        );
+                      })}
+                      {/* Warn if detected language doesn't match selected */}
+                      {selectedLanguage !== 'auto' && detectedLanguages.length > 0 && !detectedLanguages.includes(selectedLanguage) && (
+                        <span className="text-orange-400 text-sm font-semibold">
+                          — You selected {supportedLanguages.find(l => l.code === selectedLanguage)?.name.split(' ')[0]} but typed in {detectedLanguages[0]}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <span className="text-slate-500 text-sm">Start typing to detect language...</span>
+                  )}
+                </div>
               </div>
 
               {error && (

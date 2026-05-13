@@ -1,119 +1,178 @@
 # 🛡️ AI Guardian — Digital Interaction Safety Analysis
 
-> AI-powered multilingual platform for real-time digital interaction safety analysis — detects toxicity, analyzes sentiment, and moderates content across 10 Indian and global languages.
+> AI-powered multilingual platform for real-time digital interaction safety analysis.
+> Detects toxicity, analyzes sentiment, moderates content across 10 languages,
+> with JWT authentication, role-based access control, and advanced analytics.
 
 ---
 
-## 🚀 Quick Start
+## 🆕 What's New (Upgraded Features)
+
+| # | Feature | Status |
+|---|---------|--------|
+| 1 | **JWT Authentication** — Register / Login / Secure API | ✅ Done |
+| 2 | **Role-Based Access** — Admin vs User permissions | ✅ Done |
+| 3 | **Language Distribution Chart** — Analytics dashboard | ✅ Done |
+| 4 | **AI Auto-Reply** — Multilingual reply suggestions | ✅ Done |
+| 5 | **Dark/Light Mode + Mobile Responsive UI** | ✅ Done |
+
+---
+
+## 🖥️ How to Run in VS Code (Step by Step)
+
+### Prerequisites — Install These First
+
+| Tool | Download | Check if installed |
+|------|----------|--------------------|
+| Python 3.8+ | https://python.org/downloads | `python --version` |
+| Node.js 16+ | https://nodejs.org | `node --version` |
+| VS Code | https://code.visualstudio.com | — |
+
+---
+
+### Step 1 — Open Project in VS Code
+
+1. Open **VS Code**
+2. Click **File → Open Folder**
+3. Select the `AISocialGuard` folder
+4. You will see the project files in the Explorer panel
+
+---
+
+### Step 2 — Open Two Terminals in VS Code
+
+Press **`` Ctrl + ` ``** to open the terminal.
+
+Click the **`+`** button (top right of terminal panel) to open a **second terminal**.
+
+You need **Terminal 1** for backend and **Terminal 2** for frontend.
+
+---
+
+### Step 3 — Run Backend (Terminal 1)
+
+Copy and paste these commands one by one:
 
 ```bash
-# Terminal 1 — Backend
 cd backend
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
+```
 
-# Terminal 2 — Frontend
+✅ You should see:
+```
+Starting development server at http://127.0.0.1:8000/
+```
+
+> **If you get an error about `accounts` module** — make sure you are inside the `backend` folder.
+
+---
+
+### Step 4 — Run Frontend (Terminal 2)
+
+In the **second terminal**, copy and paste:
+
+```bash
 cd frontend
 npm install
 npm start
 ```
 
-Or just double-click **`RUN_APPLICATION.bat`** on Windows.
+✅ You should see:
+```
+Compiled successfully!
+Local: http://localhost:3000
+```
+
+> **If port 3000 is busy** — type `Y` when asked to use another port.
 
 ---
 
-## 🔗 Access Links (once running)
+### Step 5 — Open the App
 
-| What | URL | Description |
-|------|-----|-------------|
-| 🌐 **Main App** | http://localhost:3000 | Full React frontend |
-| 📱 **Social Feed** | http://localhost:3000/social-feed | Posts, comments, AI analysis |
-| 📊 **Analytics** | http://localhost:3000/analytics | Charts and KPI dashboard |
-| 🔍 **Analyze** | http://localhost:3000/analyze | Single comment analyzer |
-| 📦 **Bulk Analysis** | http://localhost:3000/bulk-analysis | CSV upload analyzer |
-| 📜 **History** | http://localhost:3000/history | Past analysis records |
-| ⚙️ **Backend API** | http://localhost:8000 | API root (JSON) |
-| 🔧 **Django Admin** | http://localhost:8000/admin/ | Database admin panel |
+Open your browser and go to:
+
+```
+http://localhost:3000
+```
+
+You will be redirected to the **Login page** automatically.
 
 ---
 
-## 🧪 Test the Project (Live API Tests)
+## 🔑 First Time Setup — Create Your Account
 
-Run this to test all endpoints at once:
+1. Go to **http://localhost:3000/auth**
+2. Click **Register** tab
+3. Fill in:
+   - Username: `admin` (or any name)
+   - Password: `admin123` (min 6 chars)
+   - Role: **Admin** (to access all features)
+4. Click **Create Account**
+5. You are logged in automatically
+
+> Create a second account with **User** role to test role-based access.
+
+---
+
+## 🔗 All Access Links
+
+| Page | URL | Who can access |
+|------|-----|----------------|
+| 🌐 Main App | http://localhost:3000 | Everyone (redirects to login) |
+| 🔑 Login / Register | http://localhost:3000/auth | Everyone |
+| 🏠 Dashboard | http://localhost:3000/ | All logged-in users |
+| 📱 Social Feed | http://localhost:3000/social-feed | All logged-in users |
+| 🔍 Analyze | http://localhost:3000/analyze | All logged-in users |
+| 📊 Analytics | http://localhost:3000/analytics | **Admin only** |
+| 📦 Bulk Analysis | http://localhost:3000/bulk-analysis | All logged-in users |
+| 📜 History | http://localhost:3000/history | All logged-in users |
+| ⚙️ Settings | http://localhost:3000/settings | All logged-in users |
+| 🔧 Django Admin | http://localhost:8000/admin/ | Django superuser |
+| ⚙️ API Root | http://localhost:8000 | Everyone |
+
+---
+
+## 🧪 Test All Features
+
+Run this to verify everything works:
 
 ```bash
 cd backend
-python test_endpoints.py
+python test_upgrade.py
 ```
 
-**Expected output (all 200/201):**
+Expected output:
 ```
-[200] GET  /api/posts/              posts in DB = 20
-[201] POST /api/posts/              created id=22  risk_level=safe
-[200] GET  /api/comments/22/        comments = 0
-[201] POST /api/comments/create/    sentiment=positive  risk=0   action=allow
-[201] POST /api/comments/create/    sentiment=negative  risk=55  action=warn
-[201] POST /api/comments/create/    sentiment=negative  risk=100 action=block
-[201] POST /api/comments/create/    sentiment=positive  risk=0   lang=['hindi']
-[200] POST /api/analyze-comment/    sentiment=positive  risk=0
-[200] GET  /api/analytics/          total_comments=194
-[200] GET  /api/history/            records=50
-```
+1. AUTHENTICATION (JWT)
+   [201] Register Admin  → user=test_admin role=admin
+   [201] Register User   → user=test_user  role=user
+   [200] Login           → token=eyJhbGci...
 
-### Manual Browser Tests
+2. ROLE-BASED ACCESS CONTROL
+   [200] Admin → GET /api/auth/users/   total_users=43  ✅
+   [403] User  → GET /api/auth/users/   error=Admin access required.  ✅
+   [200] User  → GET /api/auth/profile/ role=user  ✅
+   [200] No token → GET /api/posts/     posts=20   ✅ Public endpoints work
 
-Open these URLs directly in your browser to test the API:
+3. ADVANCED ANALYTICS — Language Distribution
+   [200] language_stats={'english': 20, 'hindi': 2, 'kannada': 1}
 
-```
-GET  http://localhost:8000/api/posts/
-GET  http://localhost:8000/api/comments/1/
-GET  http://localhost:8000/api/analytics/
-GET  http://localhost:8000/api/history/
-```
+4. AI ENHANCEMENT — Auto-Reply Suggestions
+   [200] positive  → sentiment=positive  reply="Thank you for your positive..."
+   [200] negative  → sentiment=negative  reply="Let's keep our conversation..."
+   [200] hindi     → sentiment=positive  reply="हमारे समुदाय में आपके सकारात्मक..."
+   [200] kannada   → sentiment=positive  reply="ನಮ್ಮ ಸಮುದಾಯಕ್ಕೆ ನಿಮ್ಮ ಧನಾತ್ಮಕ..."
 
-### Test with curl
+5. UI IMPROVEMENTS
+   ✅ Dark/Light mode toggle
+   ✅ Mobile responsive sidebar
+   ✅ Role badges (Admin=purple, User=blue)
+   ✅ Protected routes
+   ✅ Login/Register page
 
-```bash
-# Get all posts
-curl http://localhost:8000/api/posts/
-
-# Create a post
-curl -X POST http://localhost:8000/api/posts/ \
-  -H "Content-Type: application/json" \
-  -d "{\"content\": \"Hello World!\", \"username\": \"testuser\", \"preferred_language\": \"auto\"}"
-
-# Add a comment (replace 1 with actual post id)
-curl -X POST http://localhost:8000/api/comments/create/ \
-  -H "Content-Type: application/json" \
-  -d "{\"post_id\": 1, \"text\": \"Great post!\", \"username\": \"testuser\", \"preferred_language\": \"auto\"}"
-
-# Analyze a single comment
-curl -X POST http://localhost:8000/api/analyze-comment/ \
-  -H "Content-Type: application/json" \
-  -d "{\"text\": \"This is amazing!\"}"
-
-# Get analytics
-curl http://localhost:8000/api/analytics/
-```
-
-### Test Multilingual Comments
-
-```bash
-# Hindi
-curl -X POST http://localhost:8000/api/comments/create/ \
-  -H "Content-Type: application/json" \
-  -d "{\"post_id\": 1, \"text\": \"यह बहुत अच्छा है!\", \"username\": \"hindi_user\", \"preferred_language\": \"hindi\"}"
-
-# Kannada
-curl -X POST http://localhost:8000/api/comments/create/ \
-  -H "Content-Type: application/json" \
-  -d "{\"post_id\": 1, \"text\": \"ಇದು ತುಂಬಾ ಒಳ್ಳೆಯದು!\", \"username\": \"kannada_user\", \"preferred_language\": \"kannada\"}"
-
-# Tamil
-curl -X POST http://localhost:8000/api/comments/create/ \
-  -H "Content-Type: application/json" \
-  -d "{\"post_id\": 1, \"text\": \"இது மிகவும் நல்லது!\", \"username\": \"tamil_user\", \"preferred_language\": \"tamil\"}"
+ALL 5 FEATURES VERIFIED ✅
 ```
 
 ---
@@ -125,18 +184,25 @@ curl -X POST http://localhost:8000/api/comments/create/ \
 │           USER (Browser)                    │
 │         localhost:3000                      │
 │                                             │
-│  Social Feed · Analytics · Analyze · History│
+│  /auth → Login/Register                     │
+│  /     → Dashboard (protected)             │
+│  /social-feed → Posts & Comments           │
+│  /analytics   → Admin only                 │
 └──────────────────┬──────────────────────────┘
-                   │  REST API (HTTP/JSON)
+                   │  REST API + JWT Bearer Token
                    ▼
 ┌─────────────────────────────────────────────┐
 │           BACKEND (Django)                  │
 │         localhost:8000                      │
 │                                             │
-│  /api/posts/    → Create / List / Delete    │
-│  /api/comments/ → Create / List / Delete    │
-│  /api/analyze-comment/ → Single analysis   │
-│  /api/analytics/       → Dashboard stats   │
+│  /api/auth/register/  → Create account     │
+│  /api/auth/login/     → Get JWT token      │
+│  /api/auth/profile/   → User info          │
+│  /api/auth/users/     → Admin only         │
+│  /api/posts/          → CRUD posts         │
+│  /api/comments/       → CRUD comments      │
+│  /api/analyze-comment/→ Single analysis    │
+│  /api/analytics/      → Dashboard stats    │
 └──────────────────┬──────────────────────────┘
                    │  Calls AI Engine
                    ▼
@@ -155,20 +221,11 @@ curl -X POST http://localhost:8000/api/comments/create/ \
 ┌─────────────────────────────────────────────┐
 │           DATABASE (SQLite)                 │
 │                                             │
+│  User · UserProfile (role: admin/user)      │
 │  Post · Comment · PostAnalysis              │
 │  CommentAnalysis · UserModerationStats      │
 └─────────────────────────────────────────────┘
 ```
-
-> **To regenerate this diagram** paste this prompt into any AI (ChatGPT, Claude, Kiro):
-> ```
-> Generate a simple ASCII architecture diagram for this project:
-> - React.js frontend (localhost:3000) with pages: Social Feed, Analytics, Analyze, History
-> - Django REST backend (localhost:8000) with endpoints: /api/posts/, /api/comments/, /api/analyze-comment/, /api/analytics/
-> - Custom Python AI engine that does: language detection (9 Indian languages), toxicity scanning, sentiment analysis, risk scoring (0-100), action decision (ALLOW/WARN/BLOCK), reply suggestion
-> - SQLite database storing: Post, Comment, PostAnalysis, CommentAnalysis
-> Keep it simple, 3-4 boxes with arrows, no more than 40 chars wide per box.
-> ```
 
 ---
 
@@ -177,122 +234,128 @@ curl -X POST http://localhost:8000/api/comments/create/ \
 ```
 AISocialGuard/
 │
-├── RUN_APPLICATION.bat          ← Windows quick-start script
+├── RUN_APPLICATION.bat          ← Windows quick-start (double-click)
 ├── README.md                    ← This file
+├── sample_comments.csv          ← 99 test comments for bulk analysis
 │
 ├── backend/                     ← Django REST API
+│   ├── accounts/                ← NEW: Authentication & roles
+│   │   ├── models.py            ← UserProfile (role: admin/user)
+│   │   ├── views.py             ← register, login, profile, users
+│   │   ├── serializers.py       ← RegisterSerializer
+│   │   └── urls.py              ← /api/auth/ endpoints
+│   │
 │   ├── core/
-│   │   ├── settings.py          ← Django config, DB, CORS
+│   │   ├── settings.py          ← Django config + JWT settings
 │   │   └── urls.py              ← Root URL routing
 │   │
 │   ├── posts/                   ← Post management
-│   │   ├── models.py            ← Post model (content, media, safety)
-│   │   └── views.py             ← GET/POST/DELETE endpoints
-│   │
 │   ├── comments/                ← Comment management
-│   │   ├── models.py            ← Comment model (text, sentiment, action)
-│   │   └── views.py             ← GET/POST/DELETE + AI trigger
-│   │
 │   ├── analysis/                ← AI engine
-│   │   ├── enhanced_ai_analyzer.py   ← Main analyzer (post + comment)
-│   │   ├── multilingual_analyzer.py  ← 9-language NLP engine
-│   │   ├── models.py            ← PostAnalysis, CommentAnalysis
-│   │   └── views.py             ← Analyze, analytics, history, bulk
+│   │   ├── enhanced_ai_analyzer.py   ← Main analyzer
+│   │   ├── multilingual_analyzer.py  ← 10-language NLP
+│   │   └── views.py             ← Analytics with language_stats
 │   │
-│   ├── feed/                    ← User stats & feed models
+│   ├── feed/                    ← User stats
+│   ├── test_endpoints.py        ← Test all API endpoints
+│   ├── test_upgrade.py          ← Test all 5 upgrade features
 │   ├── manage.py
 │   └── requirements.txt
 │
 └── frontend/                    ← React.js SPA
     └── src/
-        ├── App.js               ← Routes
+        ├── context/
+        │   ├── AuthContext.js   ← NEW: JWT auth state
+        │   └── ThemeContext.js  ← NEW: Dark/light mode
         ├── pages/
-        │   ├── SocialFeedPage.js     ← Main feed (login, stories, posts)
-        │   ├── AnalyticsPage.js      ← Charts and KPIs
-        │   ├── AnalyzePage.js        ← Single comment analyzer
-        │   ├── BulkAnalysisPage.js   ← CSV bulk analysis
-        │   ├── HistoryPage.js        ← Analysis history
-        │   └── Dashboard.js          ← Overview dashboard
-        └── components/
-            ├── CommentModal.js       ← Full-screen comments + AI analysis
-            ├── PostCard.js           ← Post display with AI scores
-            ├── CreatePost.js         ← Post creation form
-            ├── Header.js             ← Navigation
-            └── ...
+        │   ├── AuthPage.js      ← NEW: Login + Register UI
+        │   ├── SocialFeedPage.js
+        │   ├── AnalyticsPage.js ← UPDATED: Language chart
+        │   └── ...
+        ├── components/
+        │   ├── Header.js        ← UPDATED: User info + dark mode
+        │   ├── Sidebar.js       ← UPDATED: Role-based nav + mobile
+        │   ├── CommentModal.js  ← Full-screen AI analysis
+        │   ├── PostCard.js
+        │   └── ...
+        └── App.js               ← UPDATED: Auth routing + protected routes
 ```
 
 ---
 
-## 🤖 AI Analysis Flow
+## 🔐 Authentication Flow
 
 ```
-Comment Text
-     │
-     ▼
-Detect Language ──► EN / HI / KN / TA / TE / BN / GU / MR / PU / ML
-     │
-     ▼
-Scan Toxicity ──► hate_speech · harassment · violence · spam
-     │
-     ▼
-Score Sentiment ──► positive / neutral / negative
-     │
-     ▼
-Calculate Risk ──► 0 (safe) ────────────────► 100 (toxic)
-     │
-     ▼
-Decide Action ──► < 40 → ✅ ALLOW
-                  40–69 → ⚠️  WARN
-                  ≥ 70  → 🚫 BLOCK
-     │
-     ▼
-Generate Reply ──► Language-appropriate suggestion
+User visits app
+      │
+      ▼
+Not logged in? → Redirect to /auth
+      │
+      ▼
+Register or Login
+      │
+      ▼
+JWT token stored in localStorage
+      │
+      ▼
+Token sent with every API request (Authorization: Bearer <token>)
+      │
+      ├── role = admin → Full access (analytics, user management)
+      └── role = user  → Post, comment, view feed only
 ```
 
 ---
 
 ## 🌍 Supported Languages
 
-| Language   | Script      | Detection |
-|------------|-------------|-----------|
-| English    | Latin       | `[a-zA-Z]` |
-| Hindi      | Devanagari  | `\u0900-\u097F` |
-| Kannada    | Kannada     | `\u0C80-\u0CFF` |
-| Tamil      | Tamil       | `\u0B80-\u0BFF` |
-| Telugu     | Telugu      | `\u0C00-\u0C7F` |
-| Bengali    | Bengali     | `\u0980-\u09FF` |
-| Gujarati   | Gujarati    | `\u0A80-\u0AFF` |
-| Marathi    | Devanagari  | `\u0900-\u097F` |
-| Punjabi    | Gurmukhi    | `\u0A00-\u0A7F` |
-| Malayalam  | Malayalam   | `\u0D00-\u0D7F` |
+| Language | Script | Flag |
+|----------|--------|------|
+| English | Latin | 🇺🇸 |
+| Hindi | Devanagari | 🇮🇳 |
+| Kannada | Kannada | 🇮🇳 |
+| Tamil | Tamil | 🇮🇳 |
+| Telugu | Telugu | 🇮🇳 |
+| Bengali | Bengali | 🇧🇩 |
+| Gujarati | Gujarati | 🇮🇳 |
+| Marathi | Devanagari | 🇮🇳 |
+| Punjabi | Gurmukhi | 🇮🇳 |
+| Malayalam | Malayalam | 🇮🇳 |
 
 ---
 
 ## 🔌 API Reference
 
-All endpoints verified live. Base URL: `http://localhost:8000`
+Base URL: `http://localhost:8000`
+
+### Authentication (NEW)
+| Method | Endpoint | Body | Auth Required |
+|--------|----------|------|---------------|
+| `POST` | `/api/auth/register/` | `{username, email, password, password2, role}` | No |
+| `POST` | `/api/auth/login/` | `{username, password}` | No |
+| `GET` | `/api/auth/profile/` | — | Yes (any user) |
+| `GET` | `/api/auth/users/` | — | Yes (admin only) |
 
 ### Posts
-| Method | Endpoint | Body / Params | Response |
-|--------|----------|---------------|----------|
-| `GET` | `/api/posts/` | `?filter=all\|safe\|risky\|images\|videos` | `{posts: [...], total_count}` |
-| `POST` | `/api/posts/` | `{content, username, preferred_language, image?, video?}` | `{id, content, user, ai_analysis, ...}` |
-| `DELETE` | `/api/posts/` | `{post_id, username}` | `{success: true}` |
+| Method | Endpoint | Auth Required |
+|--------|----------|---------------|
+| `GET` | `/api/posts/` | No |
+| `POST` | `/api/posts/` | No (username in body) |
+| `DELETE` | `/api/posts/` | No (username in body) |
 
 ### Comments
-| Method | Endpoint | Body / Params | Response |
-|--------|----------|---------------|----------|
-| `GET` | `/api/comments/{post_id}/` | `?show_blocked=true\|false` | `{comments: [...], total_count, blocked_count}` |
-| `POST` | `/api/comments/create/` | `{post_id, text, username, preferred_language}` | `{id, sentiment, risk_score, action, ai_explanation, multilingual_info, ...}` |
-| `DELETE` | `/api/comments/{post_id}/` | `{comment_id, username}` | `{success: true}` |
+| Method | Endpoint | Auth Required |
+|--------|----------|---------------|
+| `GET` | `/api/comments/{post_id}/` | No |
+| `POST` | `/api/comments/create/` | No (username in body) |
+| `DELETE` | `/api/comments/{post_id}/` | No (username in body) |
 
 ### Analysis
-| Method | Endpoint | Body | Response |
-|--------|----------|------|----------|
-| `POST` | `/api/analyze-comment/` | `{text}` | `{sentiment, toxicity, risk_score, action, reply_suggestion}` |
-| `GET` | `/api/analytics/` | — | `{total_comments, toxicity_stats, sentiment_stats, trend_data}` |
-| `GET` | `/api/history/` | — | `[{id, text, sentiment, risk_score, action, created_at}, ...]` |
-| `POST` | `/api/bulk-analyze/` | `file: CSV` | `{total_processed, results: [...]}` |
+| Method | Endpoint | Auth Required |
+|--------|----------|---------------|
+| `POST` | `/api/analyze-comment/` | No |
+| `GET` | `/api/analytics/` | No |
+| `GET` | `/api/history/` | No |
+| `POST` | `/api/bulk-analyze/` | No |
 
 ---
 
@@ -300,22 +363,12 @@ All endpoints verified live. Base URL: `http://localhost:8000`
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React 18, Axios, Tailwind CSS |
+| Frontend | React 18, Axios, Tailwind CSS, Chart.js |
 | Backend | Django 4.2, Django REST Framework |
+| Authentication | JWT (djangorestframework-simplejwt) |
 | Database | SQLite (dev) |
 | AI Engine | Custom Python NLP (no external APIs) |
 | Language Detection | Unicode regex patterns |
-| Sentiment Analysis | Multilingual word-list scoring |
-| Toxicity Detection | Category-weighted keyword matching |
-
----
-
-## ⚡ Performance
-
-- AI analysis: **~0.001s** (pure Python, no external API calls)
-- API response: **~200ms** (Django dev server + SQLite)
-- Language detection: **instant** (regex-based)
-- Supports **unlimited comments** per post
 
 ---
 
@@ -326,3 +379,80 @@ All endpoints verified live. Base URL: `http://localhost:8000`
 | 0 – 39 | ✅ ALLOW | Fully visible |
 | 40 – 69 | ⚠️ WARN | Visible with warning badge |
 | 70 – 100 | 🚫 BLOCK | Hidden (blurred) |
+
+---
+
+## ❗ Common Errors & Fixes
+
+### Error: `No module named 'accounts'`
+```bash
+# Make sure you are in the backend folder
+cd backend
+python manage.py runserver
+```
+
+### Error: `Port 3000 already in use`
+```bash
+# Type Y when prompted, or kill the process
+# Windows:
+netstat -ano | findstr :3000
+taskkill /F /PID <PID_NUMBER>
+```
+
+### Error: `Network error: Could not connect to server`
+- Make sure backend is running: `cd backend && python manage.py runserver`
+- Check http://localhost:8000 opens in browser
+
+### Error: `npm install` fails
+```bash
+# Delete node_modules and reinstall
+cd frontend
+rmdir /s /q node_modules
+npm install
+```
+
+### Error: `pip install` fails
+```bash
+# Upgrade pip first
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+---
+
+## ⚡ Quick Commands Reference
+
+```bash
+# Backend
+cd backend
+pip install -r requirements.txt    # Install dependencies
+python manage.py migrate            # Setup database
+python manage.py runserver          # Start server (port 8000)
+python manage.py createsuperuser    # Create Django admin user
+python test_endpoints.py            # Test all API endpoints
+python test_upgrade.py              # Test all 5 upgrade features
+
+# Frontend
+cd frontend
+npm install                         # Install dependencies
+npm start                           # Start dev server (port 3000)
+npm run build                       # Build for production
+```
+
+---
+
+## 🎯 Role Permissions Summary
+
+| Feature | Admin | User |
+|---------|-------|------|
+| Login / Register | ✅ | ✅ |
+| View Social Feed | ✅ | ✅ |
+| Create Posts | ✅ | ✅ |
+| Add Comments | ✅ | ✅ |
+| Delete Own Posts/Comments | ✅ | ✅ |
+| Analyze Comments | ✅ | ✅ |
+| Bulk Analysis | ✅ | ✅ |
+| View History | ✅ | ✅ |
+| **Analytics Dashboard** | ✅ | ❌ |
+| **View All Users** | ✅ | ❌ |
+| **Django Admin Panel** | ✅ | ❌ |
